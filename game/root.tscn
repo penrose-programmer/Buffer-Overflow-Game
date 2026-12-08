@@ -1,47 +1,91 @@
 [gd_scene format=3 uid="uid://djdr28541xkbr"]
 
 [ext_resource type="PackedScene" uid="uid://bjhjkst4kr2oy" path="res://game/player.tscn" id="1_s6er8"]
-[ext_resource type="Script" uid="uid://cjluenwgsjmrq" path="res://game/player.gd" id="2_hfu78"]
+[ext_resource type="PackedScene" uid="uid://dbkcq4wgex8w4" path="res://game/enemy.tscn" id="2_dm63l"]
 [ext_resource type="PackedScene" uid="uid://dt2fmo4xb5lux" path="res://game/options_menu.tscn" id="3_5xjvc"]
+[ext_resource type="Resource" uid="uid://clrowd32tifqf" path="res://game/enemy_data/grunt.tres" id="3_rg705"]
 
-[sub_resource type="Gradient" id="Gradient_hfu78"]
+[sub_resource type="Gradient" id="Gradient_dm63l"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rg705"]
+gradient = SubResource("Gradient_dm63l")
+width = 1920
+height = 1080
+fill_to = Vector2(1, 0.17004831)
+
+[sub_resource type="Gradient" id="Gradient_s6er8"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_5xjvc"]
-gradient = SubResource("Gradient_hfu78")
-width = 16
-height = 16
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hfu78"]
+gradient = SubResource("Gradient_s6er8")
+width = 512
+height = 32
+metadata/_snap_enabled = true
 
-[sub_resource type="LabelSettings" id="LabelSettings_s6er8"]
-font_size = 40
+[sub_resource type="LabelSettings" id="LabelSettings_hfu78"]
+font_size = 20
+font_color = Color(0, 0, 0, 1)
 
 [node name="Root" type="Node2D" unique_id=256327290]
 
+[node name="Background" type="CanvasLayer" parent="." unique_id=1377154049]
+layer = -4096
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1328693909]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_rg705")
+
 [node name="World" type="Node2D" parent="." unique_id=413680917]
 
-[node name="Player" parent="World" unique_id=607205841 instance=ExtResource("1_s6er8")]
-script = ExtResource("2_hfu78")
+[node name="Player" parent="World" unique_id=1056609453 instance=ExtResource("1_s6er8")]
 
-[node name="Reference" type="Sprite2D" parent="World" unique_id=640769275]
-z_index = -10
-position = Vector2(512, 0)
-texture = SubResource("GradientTexture2D_5xjvc")
+[node name="Enemy" parent="World" unique_id=1284868415 instance=ExtResource("2_dm63l")]
+position = Vector2(1643, -520)
+enemy_data = ExtResource("3_rg705")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=290018004]
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1003751436]
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1446761246]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
 
-[node name="TestLabel" type="Label" parent="HUD/MarginContainer" unique_id=2024539739]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer" unique_id=1729706096]
 layout_mode = 2
-text = "Hello, World!"
-label_settings = SubResource("LabelSettings_s6er8")
-horizontal_alignment = 1
-vertical_alignment = 1
+alignment = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="HUD/MarginContainer/HBoxContainer" unique_id=711659944]
+layout_mode = 2
+value = 50.0
+texture_under = SubResource("GradientTexture2D_hfu78")
+texture_progress = SubResource("GradientTexture2D_hfu78")
+tint_progress = Color(1, 0, 0.5019608, 1)
+
+[node name="Label" type="Label" parent="HUD/MarginContainer/HBoxContainer/TextureProgressBar" unique_id=1216805730]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -53.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 30.0
+grow_horizontal = 0
+text = "LVL 1"
+label_settings = SubResource("LabelSettings_hfu78")
+horizontal_alignment = 2
 
 [node name="OptionsMenu" parent="." unique_id=836248574 instance=ExtResource("3_5xjvc")]
+visible = false

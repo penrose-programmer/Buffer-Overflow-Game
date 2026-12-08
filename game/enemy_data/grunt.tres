@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://clrowd32tifqf"]
+
+[ext_resource type="Script" uid="uid://ce56vrs56ovmh" path="res://game/enemy_data/enemy_data.gd" id="1_pl3ak"]
+[ext_resource type="Texture2D" uid="uid://c42xn7624wjv" path="res://icon.svg" id="2_sflb0"]
+
+[resource]
+script = ExtResource("1_pl3ak")
+name = "Grunt"
+sprite = ExtResource("2_sflb0")
+knockback = 5000.0
+metadata/_custom_type_script = "uid://ce56vrs56ovmh"

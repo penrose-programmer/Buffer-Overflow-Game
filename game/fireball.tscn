@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bac36w1clyrny"]
+
+[ext_resource type="Texture2D" uid="uid://c42xn7624wjv" path="res://icon.svg" id="1_lju63"]
+[ext_resource type="Script" uid="uid://dwoncci6qf2mo" path="res://game/fireball.gd" id="1_vr3i7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vr3i7"]
+radius = 12.0415945
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lju63"]
+radius = 17.029387
+
+[node name="Fireball" type="CharacterBody2D" unique_id=1921509126 groups=["player_projectiles"]]
+script = ExtResource("1_vr3i7")
+
+[node name="Visuals" type="Sprite2D" parent="." unique_id=1104788999]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_lju63")
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=1327320834]
+shape = SubResource("CircleShape2D_vr3i7")
+disabled = true
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=44274991]
+collision_layer = 8
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=156440276]
+shape = SubResource("CircleShape2D_lju63")
